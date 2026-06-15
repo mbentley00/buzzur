@@ -1,0 +1,5 @@
+/target
+# Code-signing material — never publish the private key
+/signing
+*.pfx
+*.cer

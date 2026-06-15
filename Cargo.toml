@@ -1,0 +1,22 @@
+[package]
+name = "buzzur"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+rodio = "0.20"
+crossterm = "0.28"
+eframe = "0.29"
+
+# On Windows, the pure-Rust HID backend avoids needing a C compiler.
+[target.'cfg(windows)'.dependencies]
+hidapi = { version = "2.6", default-features = false, features = ["windows-native"] }
+
+# Elsewhere (macOS/Linux) use the default backend: IOKit on macOS, hidraw on
+# Linux. macOS needs no extra packages; Linux needs libudev at build time.
+[target.'cfg(not(windows))'.dependencies]
+hidapi = "2.6"
+
+[profile.release]
+opt-level = 3
+lto = true
