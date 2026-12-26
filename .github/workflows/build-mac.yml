@@ -37,6 +37,7 @@ jobs:
           cp dist/buzzur "$APP/Contents/MacOS/Buzzur"
           chmod +x "$APP/Contents/MacOS/Buzzur"
           cp macos/Info.plist "$APP/Contents/Info.plist"
+          cp assets/buzzur.icns "$APP/Contents/Resources/buzzur.icns"
           # Zip the .app so the artifact keeps its bundle structure.
           (cd dist && zip -ry Buzzur-macos.zip Buzzur.app)
 

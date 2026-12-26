@@ -7,6 +7,15 @@ edition = "2021"
 rodio = "0.20"
 crossterm = "0.28"
 eframe = "0.29"
+serde_json = "1.0.151"
+rfd = "0.17.2"
+nokhwa = { version = "0.10.11", default-features = false, features = ["input-native"] }
+zune-jpeg = "0.5"
+cpal = "0.15"
+# The system's own TLS, so Windows still needs no C compiler.
+tungstenite = { version = "0.24", features = ["native-tls"] }
+ureq = { version = "2", default-features = false, features = ["native-tls"] }
+native-tls = "0.2"
 
 # On Windows, the pure-Rust HID backend avoids needing a C compiler.
 [target.'cfg(windows)'.dependencies]
@@ -17,6 +26,19 @@ hidapi = { version = "2.6", default-features = false, features = ["windows-nativ
 [target.'cfg(not(windows))'.dependencies]
 hidapi = "2.6"
 
+# Puts the icon in the .exe (build.rs); uses windres on the GNU toolchain.
+[build-dependencies]
+winresource = "0.1"
+
+[package.metadata.bundle]
+icon = ["assets/buzzur.icns"]
+
 [profile.release]
 opt-level = 3
 lto = true
+
+# Unoptimized JPEG decoding can't keep up with a webcam, even for testing.
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.nokhwa-core]
+opt-level = 3

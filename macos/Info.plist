@@ -5,11 +5,13 @@
   <key>CFBundleName</key><string>Buzzur</string>
   <key>CFBundleDisplayName</key><string>Buzzur</string>
   <key>CFBundleExecutable</key><string>Buzzur</string>
+  <key>CFBundleIconFile</key><string>buzzur</string>
   <key>CFBundleIdentifier</key><string>com.docent.buzzur</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>1.0</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>LSMinimumSystemVersion</key><string>10.13</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSCameraUsageDescription</key><string>Buzzur watches the lamps on an Officiator buzzer box through a camera.</string>
 </dict>
 </plist>
