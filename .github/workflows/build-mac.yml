@@ -11,7 +11,7 @@ on:
 
 jobs:
   macos:
-    runs-on: macos-14   # Apple Silicon runner with the full macOS SDK
+    runs-on: macos-latest   # Apple Silicon; follows GitHub as old versions are retired
     steps:
       - uses: actions/checkout@v4
 
